@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Best Online Games | Benard Wolfram</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Segoe UI, Arial;
+      }
+
+      body {
+        background: linear-gradient(135deg, #020b2d, #001f54);
+        color: white;
+        min-height: 100vh;
+      }
+
+      /* HEADER */
+      header {
+        text-align: center;
+        padding: 30px;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        color: #4fc3ff;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      header p {
+        opacity: 0.8;
+      }
+
+      /* FLOATING MENU */
+      #menu {
+        position: sticky;
+        top: 10px;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .menu-btn {
+        padding: 15px 30px;
+        border-radius: 25px;
+        background: #0077ff;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .menu-btn:hover {
+        background: #00b4ff;
+        transform: scale(1.1);
+      }
+
+      /* GAME GRID */
+      #games {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        padding: 30px;
+      }
+
+      /* GAME CARD */
+      .game {
+        background: rgba(0, 0, 0, 0.45);
+        border-radius: 20px;
+        padding: 15px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        transition: 0.3s;
+      }
+
+      .game:hover {
+        transform: translateY(-10px);
+      }
+
+      .game h3 {
+        margin: 10px 0;
+        animation: float 4s ease-in-out infinite;
+        color: #4fc3ff;
+      }
+
+      iframe {
+        width: 100%;
+        height: 150px;
+        border-radius: 15px;
+        border: none;
+      }
+
+      .download {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 20px;
+        background: #00b4ff;
+        border-radius: 20px;
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .download:hover {
+        background: white;
+      }
+
+      /* FLOAT ANIMATION */
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      /* FOOTER */
+      footer {
+        text-align: center;
+        padding: 20px;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Best Online Games</h1>
+      <p>Created by Benard Wolfram • 2026</p>
+    </header>
+
+    <!-- PLATFORM MENU -->
+    <div id="menu">
+      <div class="menu-btn" onclick="showGames('mobile')">📱 Mobile</div>
+      <div class="menu-btn" onclick="showGames('pc')">💻 PC</div>
+      <div class="menu-btn" onclick="showGames('ps')">🎮 PlayStation</div>
+    </div>
+
+    <!-- GAMES -->
+    <div id="games"></div>
+
+    <footer>© 2026 Benard Wolfram | Best Online Games</footer>
+
+    <script>
+      const gameData = {
+        mobile: [
+          {
+            name: "PUBG Mobile",
+            video: "https://www.youtube.com/embed/mP9UhG1lRZY",
+            link: "https://play.google.com/store/apps/details?id=com.tencent.ig",
+          },
+          {
+            name: "Call of Duty Mobile",
+            video: "https://www.youtube.com/embed/0E44DClsX5Q",
+            link: "https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter",
+          },
+          {
+            name: "Free Fire",
+            video: "https://www.youtube.com/embed/Yu9M1Vx4nZk",
+            link: "https://play.google.com/store/apps/details?id=com.dts.freefireth",
+          },
+          {
+            name: "Clash of Clans",
+            video: "https://www.youtube.com/embed/XH3Xu1-cvII",
+            link: "https://play.google.com/store/apps/details?id=com.supercell.clashofclans",
+          },
+          {
+            name: "Asphalt 9",
+            video: "https://www.youtube.com/embed/tu6JkXZkFgQ",
+            link: "https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftA9HM",
+          },
+        ],
+
+        pc: [
+          {
+            name: "GTA V",
+            video: "https://www.youtube.com/embed/QkkoHAzjnUs",
+            link: "https://store.rockstargames.com",
+          },
+          {
+            name: "Fortnite",
+            video: "https://www.youtube.com/embed/2gUtfBmw86Y",
+            link: "https://www.epicgames.com/fortnite",
+          },
+          {
+            name: "Valorant",
+            video: "https://www.youtube.com/embed/e_E9W2vsRbQ",
+            link: "https://playvalorant.com",
+          },
+          {
+            name: "Minecraft",
+            video: "https://www.youtube.com/embed/MmB9b5njVbA",
+            link: "https://www.minecraft.net",
+          },
+          {
+            name: "Apex Legends",
+            video: "https://www.youtube.com/embed/innmNewjkuk",
+            link: "https://www.ea.com/games/apex-legends",
+          },
+        ],
+
+        ps: [
+          {
+            name: "God of War",
+            video: "https://www.youtube.com/embed/K0u_kAWLJOA",
+            link: "https://store.playstation.com",
+          },
+          {
+            name: "Spider-Man",
+            video: "https://www.youtube.com/embed/q4GdJVvdxss",
+            link: "https://store.playstation.com",
+          },
+          {
+            name: "FIFA 24",
+            video: "https://www.youtube.com/embed/X0Jc3M1S9O4",
+            link: "https://www.ea.com/games/fifa",
+          },
+          {
+            name: "Call of Duty MW",
+            video: "https://www.youtube.com/embed/bH1lHCirCGI",
+            link: "https://www.callofduty.com",
+          },
+          {
+            name: "The Last of Us",
+            video: "https://www.youtube.com/embed/W01L70IGBgE",
+            link: "https://store.playstation.com",
+          },
+        ],
+      };
+
+      function showGames(platform) {
+        const container = document.getElementById("games");
+        container.innerHTML = "";
+        gameData[platform].forEach((game) => {
+          container.innerHTML += `
+    <div class="game">
+      <iframe src="${game.video}" allowfullscreen></iframe>
+      <h3>${game.name}</h3>
+      <a class="download" href="${game.link}" target="_blank">Download / Play</a>
+    </div>
+   `;
+        });
+      }
+
+      // default view
+      showGames("mobile");
+    </script>
+  </body>
+</html>
